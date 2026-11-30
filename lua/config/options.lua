@@ -10,3 +10,13 @@ end
 
 vim.opt.title = true
 vim.opt.titlestring = "nvim · %{fnamemodify(getcwd(), ':t')} · %t"
+
+if vim.g.neovide then
+  vim.g.neovide_theme = "dark" -- don't follow the OS light/dark setting
+  vim.o.background = "dark"
+  vim.o.guifont = "Hack Nerd Font Mono:h11"
+
+  vim.g.neovide_cursor_animation_length = 0 -- cursor jumps instantly, no gliding
+  vim.g.neovide_cursor_trail_size = 0 -- no trail / drag lines
+  vim.g.neovide_cursor_vfx_mode = "" -- no particle effects
+end

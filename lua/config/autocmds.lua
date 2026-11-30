@@ -13,3 +13,10 @@ vim.api.nvim_create_autocmd("CursorHold", {
     vim.diagnostic.open_float(nil, { focus = false })
   end,
 })
+
+-- Neovide: turn noice on once the window is ready (fixes bottom command line)
+if vim.g.neovide then
+  vim.defer_fn(function()
+    pcall(vim.cmd, "Noice enable")
+  end, 200)
+end
