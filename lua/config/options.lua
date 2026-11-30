@@ -7,3 +7,6 @@ vim.g.lazyvim_python_lsp = "basedpyright"
 if vim.fn.has("win32") == 1 then
   LazyVim.terminal.setup("pwsh")
 end
+
+vim.opt.title = true
+vim.opt.titlestring = "nvim · %{fnamemodify(getcwd(), ':t')} · %t"
