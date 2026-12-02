@@ -11,12 +11,27 @@ end
 vim.opt.title = true
 vim.opt.titlestring = "nvim · %{fnamemodify(getcwd(), ':t')} · %t"
 
+-- Theme
 if vim.g.neovide then
   vim.g.neovide_theme = "dark" -- don't follow the OS light/dark setting
   vim.o.background = "dark"
   vim.o.guifont = "Hack Nerd Font Mono:h11"
+end
 
-  vim.g.neovide_cursor_animation_length = 0 -- cursor jumps instantly, no gliding
+-- Animations
+if vim.g.neovide then
+  local scroll_len = 0.3 -- your normal value (0.3 is the default)
+  vim.g.neovide_scroll_animation_length = scroll_len
+
+  vim.api.nvim_create_autocmd({ "BufLeave", "TabLeave" }, {
+    callback = function()
+      vim.g.neovide_scroll_animation_length = 0
+      vim.defer_fn(function()
+        vim.g.neovide_scroll_animation_length = scroll_len
+      end, 100)
+    end,
+  })
+
   vim.g.neovide_cursor_trail_size = 0 -- no trail / drag lines
   vim.g.neovide_cursor_vfx_mode = "" -- no particle effects
 end
