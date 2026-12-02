@@ -18,5 +18,5 @@ vim.api.nvim_create_autocmd("CursorHold", {
 if vim.g.neovide then
   vim.defer_fn(function()
     pcall(vim.cmd, "Noice enable")
-  end, 200)
+  end, 500)
 end
