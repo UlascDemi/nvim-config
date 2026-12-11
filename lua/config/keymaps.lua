@@ -8,6 +8,7 @@ vim.keymap.set({ "n", "x" }, "<S-Up>", "30<C-y>", { desc = "Scroll up 30 lines" 
 if vim.g.neovide then
   vim.keymap.set({ "i", "c" }, "<C-S-v>", "<C-r>+", { desc = "Paste" })
   vim.keymap.set("n", "<C-S-v>", '"+p', { desc = "Paste" })
+  vim.keymap.set("x", "<C-S-v>", '"+P', { desc = "Paste over selection" })
   vim.keymap.set("t", "<C-S-v>", [[<C-\><C-n>"+pi]], { desc = "Paste" })
 end
 
@@ -32,3 +33,7 @@ vim.keymap.set("n", "<leader>ci", function()
   end
   vim.lsp.util.apply_text_edits(edits, bufnr, encoding)
 end, { desc = "Insert inlay hints on this line" })
+
+-- mouse back/forward buttons: jump back/forward like Ctrl+O / Ctrl+I
+vim.keymap.set("n", "<X1Mouse>", "<C-o>", { desc = "Go back" })
+vim.keymap.set("n", "<X2Mouse>", "<C-i>", { desc = "Go forward" })

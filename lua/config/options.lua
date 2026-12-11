@@ -20,9 +20,10 @@ end
 
 -- Animations
 if vim.g.neovide then
-  local scroll_len = 0.3 -- your normal value (0.3 is the default)
+  local scroll_len = 0.3 -- smooth scrolling for keyboard (Ctrl+D / Page Down)
   vim.g.neovide_scroll_animation_length = scroll_len
 
+  -- no animation when switching files
   vim.api.nvim_create_autocmd({ "BufLeave", "TabLeave" }, {
     callback = function()
       vim.g.neovide_scroll_animation_length = 0
@@ -32,6 +33,23 @@ if vim.g.neovide then
     end,
   })
 
-  vim.g.neovide_cursor_trail_size = 0 -- no trail / drag lines
-  vim.g.neovide_cursor_vfx_mode = "" -- no particle effects
+  -- mouse wheel: scroll instantly, in the window under the mouse
+  local function wheel(key)
+    return function()
+      vim.g.neovide_scroll_animation_length = 0
+      local win = vim.fn.getmousepos().winid
+      vim.fn.win_execute(win ~= 0 and win or vim.api.nvim_get_current_win(), "normal! 5" .. key)
+      vim.defer_fn(function()
+        vim.g.neovide_scroll_animation_length = scroll_len
+      end, 50)
+    end
+  end
+  vim.keymap.set({ "n", "x" }, "<ScrollWheelDown>", wheel("\5"), { desc = "Scroll down (instant)" }) -- \5 = Ctrl+E
+  vim.keymap.set({ "n", "x" }, "<ScrollWheelUp>", wheel("\25"), { desc = "Scroll up (instant)" }) -- \25 = Ctrl+Y
+
+  vim.g.snacks_scroll = false -- only Neovide animates, no double animation
+
+  vim.g.neovide_cursor_animation_length = 0
+  vim.g.neovide_cursor_trail_size = 0
+  vim.g.neovide_cursor_vfx_mode = ""
 end
